@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena FPS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="start-overlay" role="dialog" aria-labelledby="start-title">
+      <h1 id="start-title">Arena FPS</h1>
+      <p>3D first-person duel vs one AI in a walled arena.</p>
+      <p class="keys">
+        <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>←</kbd><kbd>→</kbd> turn · <kbd>Space</kbd> shoot
+      </p>
+      <button type="button" id="start-btn">Click to play</button>
+    </div>
+    <div id="hud" class="hidden">
+      <div id="instructions">
+        <strong>Arrows</strong> move & turn · <strong>Space</strong> shoot · <strong>R</strong> restart<br />
+        Defeat the red bot · dodge its shots
+      </div>
+      <div id="health-row">
+        <span>You</span>
+        <div class="bar"><div id="player-health"></div></div>
+        <span>Bot</span>
+        <div class="bar"><div id="bot-health"></div></div>
+      </div>
+      <div id="message" aria-live="polite"></div>
+    </div>
+    <div id="crosshair" class="hidden"></div>
+    <canvas id="canvas" tabindex="0" aria-label="Game view"></canvas>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.161.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
